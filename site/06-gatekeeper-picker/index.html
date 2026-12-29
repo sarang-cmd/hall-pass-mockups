@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Hall Pass: Pick your Gatekeeper</title>
+  <meta name="description" content="Hall Pass onboarding mockup: choose a Gatekeeper voice and strictness.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Reddit+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#setup">Skip to Gatekeeper setup</a>
+
+  <main class="onboard">
+    <aside class="rail" aria-label="Onboarding progress">
+      <span class="rail-big-num" aria-hidden="true">02</span>
+      <span class="rail-halftone" aria-hidden="true"></span>
+
+      <div class="rail-top">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+            <path d="M4 25V12a10 10 0 0 1 20 0v13" fill="none" stroke="currentColor" stroke-width="2.6"/>
+            <path d="M10 25V15h8v10" fill="none" stroke="currentColor" stroke-width="2.6"/>
+            <circle cx="15.4" cy="20" r="1.2" fill="currentColor"/>
+          </svg>
+          <span class="brand-name">Hall Pass</span>
+        </div>
+        <span class="mono step-count">STEP 02 / 04</span>
+      </div>
+
+      <div class="rail-copy">
+        <div class="rail-seal" aria-hidden="true">
+          <span>YOUR VOICE<br>ON A FIRM DAY</span>
+        </div>
+        <p class="mono rail-kicker">GATEKEEPER</p>
+        <h1 class="rail-title">Pick your<br><span class="hl">Gatekeeper.</span></h1>
+        <p class="rail-line">It is your voice on a firm day. Choose how it sounds, then how hard it is to pass.</p>
+      </div>
+
+      <ol class="steps" aria-label="Setup steps">
+        <li class="step is-done">
+          <span class="mono step-num">01</span>
+          <span class="step-name">Limits</span>
+          <span class="mono step-state">SET</span>
+        </li>
+        <li class="step is-current" aria-current="step">
+          <span class="mono step-num">02</span>
+          <span class="step-name">Gatekeeper</span>
+          <span class="mono step-state">NOW</span>
+        </li>
+        <li class="step">
+          <span class="mono step-num">03</span>
+          <span class="step-name">Morning lock</span>
+          <span class="mono step-state">NEXT</span>
+        </li>
+        <li class="step">
+          <span class="mono step-num">04</span>
+          <span class="step-name">AI key</span>
+          <span class="mono step-state">LATER</span>
+        </li>
+      </ol>
+
+      <div class="rail-foot">
+        <span class="mono">HALL PASS 0.4</span>
+        <span class="mono">CHROME + WINDOWS</span>
+      </div>
+    </aside>
+
+    <section class="panel" id="setup" aria-label="Gatekeeper setup">
+      <div class="setup-view" id="setupView">
+        <div class="panel-head reveal reveal-1">
+          <span class="mono eyebrow">STEP 2 OF 4 · GATEKEEPER</span>
+          <span class="mono head-status" id="headStatus">PREVIEWING WITTY</span>
+        </div>
+
+        <section class="voice-sec reveal reveal-2" aria-labelledby="voiceHeading">
+          <div class="sec-head">
+            <h2 id="voiceHeading">Who should say no?</h2>
+            <span class="mono sec-note">KEYS 1 TO 4</span>
+          </div>
+
+          <div class="tiles" id="tiles" role="radiogroup" aria-labelledby="voiceHeading">
+            <button type="button" class="tile tile-gentle" role="radio" aria-checked="false" data-persona="gentle" tabindex="-1" aria-keyshortcuts="1">
+              <span class="mono tile-key" aria-hidden="true">1</span>
+              <span class="tile-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square">
+                  <path d="M6 25c5-10 10-10 14 0s9 10 14 0"/>
+                  <path d="M9 16c4-5 8-5 11 0"/>
+                  <circle cx="31" cy="13" r="2.5" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="tile-text">
+                <span class="tile-name">Gentle</span>
+                <span class="tile-desc">Warm, steady, never a lecture.</span>
+              </span>
+              <span class="mono tile-mark" aria-hidden="true">PICK</span>
+            </button>
+
+            <button type="button" class="tile tile-blunt" role="radio" aria-checked="false" data-persona="blunt" tabindex="-1" aria-keyshortcuts="2">
+              <span class="mono tile-key" aria-hidden="true">2</span>
+              <span class="tile-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6">
+                  <rect x="7.5" y="7.5" width="25" height="25"/>
+                  <path d="M12 28 28 12" stroke-width="4.2"/>
+                </svg>
+              </span>
+              <span class="tile-text">
+                <span class="tile-name">Blunt</span>
+                <span class="tile-desc">Short. Says the real thing once.</span>
+              </span>
+              <span class="mono tile-mark" aria-hidden="true">PICK</span>
+            </button>
+
+            <button type="button" class="tile tile-playful" role="radio" aria-checked="false" data-persona="playful" tabindex="-1" aria-keyshortcuts="3">
+              <span class="mono tile-key" aria-hidden="true">3</span>
+              <span class="tile-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6">
+                  <rect x="14" y="15" width="19" height="19" transform="rotate(8 23.5 24.5)"/>
+                  <circle cx="11" cy="11" r="3.8" fill="currentColor" stroke="none"/>
+                  <path d="M28 34c3 0 5-1.5 5.5-4"/>
+                </svg>
+              </span>
+              <span class="tile-text">
+                <span class="tile-name">Playful</span>
+                <span class="tile-desc">Light on its feet, sharp on the rule.</span>
+              </span>
+              <span class="mono tile-mark" aria-hidden="true">PICK</span>
+            </button>
+
+            <button type="button" class="tile tile-witty is-active" role="radio" aria-checked="true" data-persona="witty" tabindex="0" aria-keyshortcuts="4">
+              <span class="mono tile-key" aria-hidden="true">4</span>
+              <span class="tile-glyph" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="currentColor">
+                  <path d="M7 8h11v12h-6.5v5H7V8zm15 0h11v12h-6.5v5H22V8z"/>
+                </svg>
+              </span>
+              <span class="tile-text">
+                <span class="tile-name">Witty</span>
+                <span class="tile-desc">Dry, quick, and hard to argue with.</span>
+              </span>
+              <span class="mono tile-mark" aria-hidden="true">ON</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="preview reveal reveal-3" id="preview" aria-labelledby="previewHeading">
+          <div class="preview-top">
+            <div class="preview-id">
+              <span class="preview-avatar glyph-box" id="previewGlyph" data-persona="witty" aria-hidden="true">
+                <svg class="g-glyph g-gentle" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 25c5-10 10-10 14 0s9 10 14 0"/><path d="M9 16c4-5 8-5 11 0"/><circle cx="31" cy="13" r="2.5" fill="currentColor" stroke="none"/></svg>
+                <svg class="g-glyph g-blunt" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="7.5" y="7.5" width="25" height="25"/><path d="M12 28 28 12" stroke-width="4.2"/></svg>
+                <svg class="g-glyph g-playful" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="14" y="15" width="19" height="19" transform="rotate(8 23.5 24.5)"/><circle cx="11" cy="11" r="3.8" fill="currentColor" stroke="none"/><path d="M28 34c3 0 5-1.5 5.5-4"/></svg>
+                <svg class="g-glyph g-witty" viewBox="0 0 40 40" fill="currentColor"><path d="M7 8h11v12h-6.5v5H7V8zm15 0h11v12h-6.5v5H22V8z"/></svg>
+              </span>
+              <div>
+                <h2 id="previewHeading">Live preview</h2>
+                <p class="mono preview-who" id="previewWho">WITTY · STRICTNESS 3</p>
+              </div>
+            </div>
+            <span class="mono preview-tag">8:12 PM · INSTAGRAM LIMIT</span>
+          </div>
+
+          <div class="preview-grid">
+            <div class="chat" aria-label="Preview conversation">
+              <div class="bubble bubble-user">
+                <span class="mono bubble-meta">YOU</span>
+                <p>Just five minutes. I need to text Zara.</p>
+              </div>
+              <div class="bubble bubble-gate">
+                <div class="bubble-gate-head">
+                  <span class="mini-glyph glyph-box" id="replyGlyph" data-persona="witty" aria-hidden="true">
+                    <svg class="g-glyph g-gentle" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 25c5-10 10-10 14 0s9 10 14 0"/><path d="M9 16c4-5 8-5 11 0"/><circle cx="31" cy="13" r="2.5" fill="currentColor" stroke="none"/></svg>
+                    <svg class="g-glyph g-blunt" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="7.5" y="7.5" width="25" height="25"/><path d="M12 28 28 12" stroke-width="4.2"/></svg>
+                    <svg class="g-glyph g-playful" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="14" y="15" width="19" height="19" transform="rotate(8 23.5 24.5)"/><circle cx="11" cy="11" r="3.8" fill="currentColor" stroke="none"/><path d="M28 34c3 0 5-1.5 5.5-4"/></svg>
+                    <svg class="g-glyph g-witty" viewBox="0 0 40 40" fill="currentColor"><path d="M7 8h11v12h-6.5v5H7V8zm15 0h11v12h-6.5v5H22V8z"/></svg>
+                  </span>
+                  <span class="mono reply-name" id="replyName">WITTY</span>
+                  <span class="mono typing-flag" id="typingFlag" hidden>TYPING</span>
+                </div>
+                <p class="reply-text" id="replyText"></p>
+                <span class="bubble-foot mono">1 pass used today · 30 min left</span>
+              </div>
+              <p class="sr-only" id="livePreview" aria-live="polite"></p>
+            </div>
+
+            <div class="mini-decision">
+              <span class="mono decision-tag">WHAT YOU WOULD SEE</span>
+              <button type="button" class="mini-card mini-hold" id="miniHold" aria-pressed="false">
+                <span class="mini-card-top">
+                  <span class="mini-word">Hold</span>
+                  <span class="mono mini-badge" id="miniHoldBadge">DEFAULT</span>
+                </span>
+                <span class="mini-card-sub">Instagram stays closed</span>
+                <span class="mini-card-foot"><span>Messages stays open</span><span class="mini-arrow" aria-hidden="true">&#8599;</span></span>
+              </button>
+              <div class="mini-card mini-pass is-locked" role="group" aria-label="Pass is locked until the wait ends" aria-disabled="true">
+                <span class="mini-card-top">
+                  <span class="mini-word">Pass</span>
+                  <span class="mono mini-badge">LOCKED</span>
+                </span>
+                <span class="mini-card-sub">15 minutes of Instagram</span>
+                <span class="mini-card-foot"><span id="miniPassWait">Opens after 8s</span><span class="mono">2 LEFT</span></span>
+              </div>
+              <p class="mini-note" id="miniNote"><span id="miniNoteText">Hold is always the default. Pass has to wait.</span> <button type="button" class="undo-link" id="miniUndo" hidden>Undo</button></p>
+            </div>
+          </div>
+
+          <div class="held-stamp" id="heldStamp" aria-hidden="true">
+            <span class="mono">HELD</span>
+            <strong>Instagram stays closed.</strong>
+          </div>
+        </section>
+
+        <section class="strict-sec reveal reveal-4" aria-labelledby="strictHeading">
+          <div class="sec-head">
+            <h2 id="strictHeading">How firm is the door?</h2>
+            <span class="mono strict-readout" id="waitReadout">PASS UNLOCKS AFTER 8s</span>
+          </div>
+          <div class="strict-grid">
+            <div class="strict-keys" id="strictKeys" role="radiogroup" aria-labelledby="strictHeading">
+              <button type="button" class="strict-key k1" role="radio" aria-checked="false" data-strict="1" tabindex="-1">
+                <span class="key-num">1</span><span class="mono key-label">Soft</span>
+              </button>
+              <button type="button" class="strict-key k2" role="radio" aria-checked="false" data-strict="2" tabindex="-1">
+                <span class="key-num">2</span><span class="mono key-label">Light</span>
+              </button>
+              <button type="button" class="strict-key k3 is-active" role="radio" aria-checked="true" data-strict="3" tabindex="0">
+                <span class="key-num">3</span><span class="mono key-label">Balanced</span>
+              </button>
+              <button type="button" class="strict-key k4" role="radio" aria-checked="false" data-strict="4" tabindex="-1">
+                <span class="key-num">4</span><span class="mono key-label">Firm</span>
+              </button>
+              <button type="button" class="strict-key k5" role="radio" aria-checked="false" data-strict="5" tabindex="-1">
+                <span class="key-num">5</span><span class="mono key-label">Locked</span>
+              </button>
+            </div>
+            <div class="strict-copy">
+              <p id="strictLine">The default. Pass opens after 8 seconds, once you give a reason.</p>
+              <p class="mono strict-foot">3 PASSES · 15 MIN EACH · 45 MIN BUDGET</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="setup-foot reveal reveal-5">
+          <div class="byok" id="byok">
+            <span class="mono byok-label">REPLIES: GROQ, YOUR KEY</span>
+            <span class="byok-state" role="status" aria-live="polite">
+              <i class="byok-dot" aria-hidden="true"></i>
+              <span id="byokText">Connected</span>
+            </span>
+            <button type="button" class="byok-test" id="byokBtn">Test</button>
+          </div>
+
+          <div class="actions">
+            <div class="back-wrap">
+              <button type="button" class="btn btn-back" id="backBtn" aria-expanded="false" aria-controls="stepPop">Back</button>
+              <div class="step-pop" id="stepPop" role="dialog" aria-label="Step 1 summary" hidden>
+                <span class="mono pop-tag">STEP 1 · LIMITS</span>
+                <p><b>Instagram</b><span>30 min</span></p>
+                <p><b>YouTube</b><span>20 min</span></p>
+                <p><b>Bedtime</b><span>22:30</span></p>
+                <p class="pop-note">This mockup starts on step 2. In the app, Back returns here.</p>
+                <button type="button" class="pop-close" id="popClose">Close</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-next" id="nextBtn">
+              <span class="btn-spinner" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="next-label" id="nextLabel">Next: morning lock</span>
+              <span class="next-arrow" aria-hidden="true">&#8594;</span>
+            </button>
+          </div>
+        </footer>
+        <p class="sr-only" id="nextLive" aria-live="polite"></p>
+      </div>
+
+      <div class="done-view" id="doneView" hidden>
+        <div class="done-main" id="doneMain">
+          <div class="done-head">
+            <span class="mono eyebrow">STEP 2 OF 4 · SAVED</span>
+            <span class="done-stamp" aria-hidden="true">READY<br>HALL PASS</span>
+          </div>
+          <h2 class="done-title" id="doneTitle" tabindex="-1">Saved.</h2>
+          <p class="done-line" id="doneSummary">Witty. Strictness 3. Pass opens after 8 seconds.</p>
+          <div class="done-sample">
+            <span class="mono">SAMPLE LINE</span>
+            <p id="doneReply"></p>
+          </div>
+          <dl class="done-facts">
+            <div><dt class="mono">VOICE</dt><dd id="doneVoice">Witty</dd></div>
+            <div><dt class="mono">STRICTNESS</dt><dd id="doneStrict">3 / 5 · Balanced</dd></div>
+            <div><dt class="mono">HOLD</dt><dd>Always the default</dd></div>
+          </dl>
+          <div class="done-actions">
+            <button type="button" class="btn btn-back" id="changeBtn">Change</button>
+            <button type="button" class="btn btn-next" id="goMorningBtn">Go to morning lock <span aria-hidden="true">&#8594;</span></button>
+          </div>
+        </div>
+
+        <div class="done-step3" id="doneStep3" hidden>
+          <div class="done-head">
+            <span class="mono eyebrow">STEP 3 PREVIEW · MORNING LOCK</span>
+            <span class="mono step3-persona" id="step3Persona">WITTY · STRICTNESS 3</span>
+          </div>
+          <h2 class="step3-title" id="step3Title" tabindex="-1">Morning lock</h2>
+          <div class="step3-clock-wrap">
+            <span class="step3-clock">08:00</span>
+            <span class="step3-clock-note mono">FIRST UNLOCK<br>OR ONE STUDY BLOCK</span>
+          </div>
+          <p class="step3-line">First unlock opens feeds and games. Messages, Maps and Calls stay open.</p>
+          <div class="step3-modes">
+            <span class="mode-chip is-on mono">STUDY MODE</span>
+            <span class="mode-chip mono">STRICT MODE</span>
+            <span class="mono step3-note">FEEDS AND GAMES CLOSED UNTIL THEN</span>
+          </div>
+          <div class="done-actions">
+            <button type="button" class="btn btn-back" id="backSavedBtn">Back to saved</button>
+            <button type="button" class="btn btn-next" id="restartBtn">Start over <span aria-hidden="true">&#8594;</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="hp-switch" aria-label="Mockup switcher">
+    <a class="hp-switch__index" href="../index.html" title="All eight mockups (Alt+H)">All eight</a>
+    <span class="hp-switch__sep" aria-hidden="true"></span>
+    <a class="hp-switch__arrow" id="hpPrev" href="../05-weekly-ledger/index.html" aria-label="Previous mockup" title="Previous ([)"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+    <span class="hp-switch__pos"><b id="hpPos">06</b><span>/ 08</span></span>
+    <a class="hp-switch__arrow" id="hpNext" href="../07-pass-card/index.html" aria-label="Next mockup" title="Next (])"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

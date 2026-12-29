@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Hall Pass: Nothing opens</title>
+  <meta name="description" content="Hall Pass full block mockup with a hold to open Emergency Pass.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800&family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="slats" aria-hidden="true">
+    <span class="slat"></span>
+    <span class="slat"></span>
+    <span class="slat"></span>
+    <span class="slat"></span>
+    <span class="slat"></span>
+  </div>
+
+  <main class="block-screen" id="blockScreen">
+    <header class="topbar">
+      <div class="brand" aria-label="Hall Pass">
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M4 25V12a10 10 0 0 1 20 0v13" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M10 25V15h8v10" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <rect x="13" y="19" width="2.4" height="4.2" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Hall Pass</span>
+      </div>
+      <div class="block-id mono">
+        <span class="sq sq-yellow" aria-hidden="true"></span>
+        <span>Focus block 03</span>
+      </div>
+      <div class="top-right">
+        <span class="top-time mono">20:18</span>
+        <span class="lock-state mono"><i class="dot dot-yellow" aria-hidden="true"></i>Tray + Chrome locked</span>
+      </div>
+    </header>
+
+    <section class="main">
+      <div class="left">
+        <div class="eyebrow mono reveal reveal-a">
+          <span class="sq sq-red" aria-hidden="true"></span>
+          <span>Door closed</span>
+          <span class="eyebrow-sep" aria-hidden="true">/</span>
+          <span class="muted">Since 19:30</span>
+        </div>
+
+        <h1 class="mega" aria-label="Nothing opens.">
+          <span class="mega-line"><b>NOTHING</b></span>
+          <span class="mega-line"><b class="mega-yellow">OPENS.</b></span>
+        </h1>
+
+        <p class="thesis reveal reveal-b">Sites and apps in this block stay shut until <strong>21:00</strong>.</p>
+
+        <div class="block-meta reveal reveal-c">
+          <div class="clock-block">
+            <span class="meta-label mono">Block ends in</span>
+            <div class="block-clock" id="blockClock" aria-label="Time left in this block">42:18</div>
+          </div>
+          <div class="progress-block">
+            <div class="progress-top">
+              <span class="subject">Math HL, Paper 2</span>
+              <span class="mono muted">Block 3 of 3</span>
+            </div>
+            <div class="bar" role="img" aria-label="48 of 90 minutes done">
+              <i id="blockBar"></i>
+            </div>
+            <div class="bar-meta mono">
+              <span>48 of 90 min done</span>
+              <span>Ends 21:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="closed-list reveal reveal-d">
+          <span class="meta-label mono">Closed right now</span>
+          <ul class="closed-items" aria-label="Blocked sites and apps">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="0"/><path d="M3 8.5h18M6 6.5h.01M5 19 19 5"/></svg>
+              <span>Chrome sites</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20V5z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></svg>
+              <span>Discord</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M12 4v2.6M12 17.4V20M4 12h2.6M17.4 12H20M6.3 6.3l1.9 1.9M15.8 15.8l1.9 1.9M17.7 6.3l-1.9 1.9M8.2 15.8l-1.9 1.9"/></svg>
+              <span>Steam</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+              <span>Minecraft</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17"/><path d="m10 8.5 5 3.5-5 3.5V8.5z" fill="currentColor" stroke="none"/></svg>
+              <span>Netflix</span>
+            </li>
+            <li class="closed-more mono">+ 14 more</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="right" aria-label="Emergency pass and break">
+        <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+        <section class="brake reveal reveal-b" id="brake" aria-labelledby="brakeTitle">
+          <div class="hazard" aria-hidden="true"></div>
+          <div class="brake-head">
+            <span class="brake-tag mono"><i class="dot dot-red" aria-hidden="true"></i>Emergency pass</span>
+            <span class="mono muted brake-limit">1 per day</span>
+          </div>
+
+          <h2 id="brakeTitle">Open everything for 5 minutes.</h2>
+          <p class="brake-copy" id="brakeCopy">Opens every site and app in this block. The door closes again when the timer ends.</p>
+
+          <div class="hold-row">
+            <div class="hold-wrap" id="holdWrap">
+              <svg class="ring" viewBox="0 0 176 176" aria-hidden="true">
+                <circle class="ring-track" cx="88" cy="88" r="80"></circle>
+                <circle class="ring-fill" id="ringFill" cx="88" cy="88" r="80"></circle>
+              </svg>
+              <button class="hold-btn" id="holdBtn" type="button" aria-label="Hold for 1.5 seconds to open the emergency pass" aria-describedby="holdHelp">
+                <span class="hold-kicker" id="holdKicker">HOLD</span>
+                <span class="hold-sub" id="holdSub">1.5 sec</span>
+              </button>
+            </div>
+            <div class="hold-copy">
+              <p class="hold-help" id="holdHelp" role="status" aria-live="polite">Press and hold for 1.5 seconds. Let go to cancel.</p>
+              <p class="mono hold-alt">Space or Enter works too</p>
+              <p class="hold-readout mono" id="holdReadout" aria-hidden="true">0.0 / 1.5 S</p>
+            </div>
+          </div>
+
+          <p class="brake-foot">
+            <span id="brakeFoot">0 of 1 used today.</span>
+            <span class="mono" id="brakeFootTag">Next one tomorrow</span>
+          </p>
+        </section>
+
+        <button class="away-btn reveal reveal-c" id="awayBtn" type="button" aria-expanded="false" aria-controls="awayNote">
+          <svg viewBox="0 0 30 30" aria-hidden="true">
+            <path d="M5 12h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-6z"/>
+            <path d="M18 13.5h2.6a2.7 2.7 0 0 1 0 5.4H18"/>
+            <path d="M9 9V5.5M13 9V4.5M6.5 28h12"/>
+          </svg>
+          <span class="away-text">
+            <b>Step away for 2 minutes</b>
+            <small>Nothing unlocks. Just a pause.</small>
+          </span>
+          <span class="away-arrow" aria-hidden="true">
+            <svg viewBox="0 0 18 18"><path d="M4 9h10M10 4.5 14.5 9 10 13.5"/></svg>
+          </span>
+        </button>
+
+        <div class="away-note" id="awayNote" hidden>
+          <div class="away-note-top">
+            <span class="mono">No unlocks. Just a pause.</span>
+            <button class="away-close" id="awayClose" type="button" aria-label="Close break timer">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>
+            </button>
+          </div>
+          <p class="away-line">Stand up. Water. Back at <b>20:20</b>.</p>
+          <div class="away-timer-row">
+            <div class="away-bar" aria-hidden="true"><i id="awayBar"></i></div>
+            <span class="mono away-clock" id="awayClock" aria-hidden="true">02:00</span>
+          </div>
+          <p class="away-status" id="awayStatus" role="status" aria-live="polite">Nothing is unlocked while this runs.</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="foot mono">
+      <span>Chrome extension + Windows tray</span>
+      <span class="foot-mid">State mirrors on both devices</span>
+      <span>Hall Pass 0.4</span>
+    </footer>
+  </main>
+
+  <section class="emergency" id="emergencyView" aria-hidden="true" aria-label="Emergency pass active" inert>
+    <div class="em-grid" aria-hidden="true"></div>
+    <header class="em-topbar">
+      <div class="brand em-brand">
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M4 25V12a10 10 0 0 1 20 0v13" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M10 25V15h8v10" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <rect x="13" y="19" width="2.4" height="4.2" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Hall Pass</span>
+      </div>
+      <div class="em-status mono"><span class="sq sq-black" aria-hidden="true"></span><span id="emStatusText">Emergency pass active</span></div>
+      <div class="em-top-right mono"><span class="muted-ink">Used at 20:18</span><span>Next one tomorrow</span></div>
+    </header>
+
+    <div class="em-body">
+      <div class="em-left">
+        <span class="em-kicker mono em-reveal em-reveal-1">Everything is open</span>
+        <h2 class="em-open em-reveal em-reveal-1" id="emHeading">OPEN.</h2>
+        <div class="em-door-mark em-reveal em-reveal-3" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <path d="M18 108V46a42 42 0 0 1 84 0v62" fill="none" stroke="currentColor" stroke-width="6"/>
+            <path d="M42 108V62l40-16v62" fill="none" stroke="currentColor" stroke-width="6"/>
+            <path d="M82 108h20V66l-20-6"/>
+            <circle cx="74" cy="82" r="3.2" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="em-right">
+        <span class="em-label mono em-reveal em-reveal-2">Everything opens for</span>
+        <div class="em-count em-reveal em-reveal-2" id="emCount" aria-label="Time left on emergency pass">05:00</div>
+        <p class="em-copy em-reveal em-reveal-3">Every blocked site and app is open. <br>Blocks return at <b>20:23</b>.</p>
+        <button class="em-close em-reveal em-reveal-4" id="emClose" type="button">
+          <span>Close everything now</span>
+          <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h13M11.5 5 18 11l-6.5 6"/></svg>
+        </button>
+        <p class="em-foot mono em-reveal em-reveal-4">This pass cannot be paused. Ending it spends it.</p>
+      </div>
+    </div>
+
+    <footer class="em-footbar mono">
+      <span>43 sites + 16 apps open</span>
+      <span class="em-footbar-mid">Tray + Chrome paused together</span>
+      <span>Ends 20:23</span>
+    </footer>
+  </section>
+
+  <p class="sr-only" id="screenLive" role="status" aria-live="polite"></p>
+
+  <nav class="hp-switch" aria-label="Mockup switcher">
+    <a class="hp-switch__index" href="../index.html" title="All eight mockups (Alt+H)">All eight</a>
+    <span class="hp-switch__sep" aria-hidden="true"></span>
+    <a class="hp-switch__arrow" id="hpPrev" href="../07-pass-card/index.html" aria-label="Previous mockup" title="Previous ([)"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+    <span class="hp-switch__pos"><b id="hpPos">08</b><span>/ 08</span></span>
+    <a class="hp-switch__arrow" id="hpNext" href="../01-gatekeeper/index.html" aria-label="Next mockup" title="Next (])"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

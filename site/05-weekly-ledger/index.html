@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Hall Pass 05: Week in Review</title>
+  <meta name="description" content="Hall Pass weekly dashboard direction. A cool data desk that counts slips as data points, never streaks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="Hall Pass week in review, back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28"><path d="M5 24V11.5C5 6.8 9 3 14 3s9 3.8 9 8.5V24" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 24V12.5C10 10.2 11.7 8.4 14 8.4s4 1.8 4 4.1V24" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 24h23" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="brand-word">Hall Pass</span>
+        <span class="brand-tag mono" id="brandTag">W52</span>
+      </a>
+      <nav class="topnav" aria-label="Dashboard sections">
+        <a href="#overview">Today</a>
+        <a href="#week" class="is-active" aria-current="page">Week</a>
+        <a href="#slips">Rules</a>
+        <a href="#passes">Passes</a>
+      </nav>
+      <div class="topmeta">
+        <span class="mono daterange" id="dateRange">23 to 29 Dec</span>
+        <span class="synced"><i aria-hidden="true"></i>Tray + Chrome synced</span>
+        <span class="avatar" aria-label="Sarang" title="Sarang">S</span>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="overview" aria-labelledby="heroHeading">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="kicker" id="heroHeading">Week in review</span>
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span class="mono eyebrow-meta" id="weekLabel">Week 52</span>
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span class="mono eyebrow-meta">Sarang · IB2</span>
+          </div>
+          <div class="total-line">
+            <span class="total" id="totalValue">9h 20m</span>
+            <span class="total-unit">focused</span>
+          </div>
+          <p class="delta" id="deltaLine"></p>
+          <p class="hero-note" id="heroNote">Two long Math blocks on Monday did most of the heavy lifting. Sunday was the quietest day at 30 minutes.</p>
+        </div>
+        <div class="hero-meta" aria-label="Week totals">
+          <div class="hm-row"><span class="mono hm-i">01</span><span class="hm-k">Focus</span><b class="mono" id="metaFocus">9h 20m</b></div>
+          <div class="hm-row"><span class="mono hm-i">02</span><span class="hm-k">Slips</span><b class="mono" id="metaSlips">6</b></div>
+          <div class="hm-row"><span class="mono hm-i">03</span><span class="hm-k">Passes</span><b class="mono" id="metaPasses">5 of 21</b></div>
+          <div class="hm-row"><span class="mono hm-i">04</span><span class="hm-k">Lowest day</span><b class="mono" id="metaLow">Sun, 30m</b></div>
+        </div>
+      </section>
+
+      <section class="desk" id="week" aria-label="Focus and rhythm">
+        <article class="chart-panel" aria-labelledby="chartTitle">
+          <div class="panel-head">
+            <div>
+              <span class="kicker">01 / Focus</span>
+              <h2 id="chartTitle">Where the hours went</h2>
+            </div>
+            <div class="range" role="group" aria-label="Week range">
+              <button class="range-btn is-active" id="rangeThis" type="button" data-range="this" aria-pressed="true">This week</button>
+              <button class="range-btn" id="rangeLast" type="button" data-range="last" aria-pressed="false">Last week</button>
+            </div>
+          </div>
+          <div class="chart" id="focusChart" role="group" aria-label="Focus minutes by day. Use Tab and arrow keys to move between days.">
+            <div class="chart-grid" aria-hidden="true">
+              <div class="gline" style="--p:100"><span>2h 30</span></div>
+              <div class="gline" style="--p:80"><span>2h</span></div>
+              <div class="gline" style="--p:60"><span>1h 30</span></div>
+              <div class="gline" style="--p:40"><span>1h</span></div>
+              <div class="gline" style="--p:20"><span>30m</span></div>
+              <div class="gline" style="--p:0"><span>0</span></div>
+            </div>
+            <div class="bars" id="focusBars"></div>
+            <div class="chart-tip" id="chartTip" aria-hidden="true"></div>
+          </div>
+          <p class="day-detail" id="dayDetail" aria-live="polite"></p>
+          <p class="sr-only" id="rangeStatus" aria-live="polite"></p>
+        </article>
+
+        <div class="side-col">
+          <section class="contrib" aria-labelledby="contribTitle">
+            <div class="panel-head tight">
+              <div>
+                <span class="kicker">02 / Rhythm</span>
+                <h3 id="contribTitle">Fifteen minute blocks</h3>
+              </div>
+              <span class="mono contrib-total" id="contribTotal">40 blocks</span>
+            </div>
+            <div class="contrib-grid" id="contribGrid"></div>
+            <div class="legend contrib-legend">
+              <span><i class="cell is-full" aria-hidden="true"></i>15 min</span>
+              <span><i class="cell is-part" aria-hidden="true"></i>started, stopped early</span>
+              <span class="legend-note" id="contribNote">Longest: Mon, 2h 10m</span>
+            </div>
+          </section>
+
+          <section class="read" aria-labelledby="readTitle">
+            <span class="kicker">03 / Plain read</span>
+            <h3 id="readTitle">Three things this week says</h3>
+            <ol class="read-list" id="readList"></ol>
+          </section>
+        </div>
+      </section>
+
+      <section class="lower" aria-label="Limits, passes, and subjects">
+        <article class="slips-panel" id="slips" aria-labelledby="slipsTitle">
+          <div class="panel-head">
+            <div>
+              <span class="kicker">04 / Limits</span>
+              <h2 id="slipsTitle">Slips are <span class="marker"><span>data</span></span>.</h2>
+            </div>
+            <div class="big-side" aria-label="Total slips">
+              <b id="slipTotal">6</b>
+              <span>slips</span>
+            </div>
+          </div>
+          <div class="slips-body">
+            <div class="slip-chart-wrap">
+              <div class="slip-chart" id="slipChart" role="img" aria-label="Slips by day, split by time of day"></div>
+              <div class="slip-axis" id="slipAxis" aria-hidden="true"></div>
+            </div>
+            <div class="slip-copy">
+              <p class="slip-lead"><b id="slipAfter">4 of 6</b> slips came after 21:15.</p>
+              <p id="slipBody">That is the hour the bedtime lock is meant to catch. It starts at 21:30, so the door is still open for the hardest fifteen minutes.</p>
+              <div class="legend slip-legend">
+                <span><i class="sw is-after" aria-hidden="true"></i>after 21:15</span>
+                <span><i class="sw is-before" aria-hidden="true"></i>before 21:15</span>
+              </div>
+              <p class="plain-note">Slips are data points, not failures. There is no streak to protect here.</p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="action-panel" id="actionPanel" aria-labelledby="actionTitle">
+          <span class="kicker action-kicker">05 / One change</span>
+          <h2 id="actionTitle">Move bedtime lock to 21:15</h2>
+          <p class="action-copy" id="actionCopy">4 of 6 slips came after 21:15. A lock at 21:15 meets the hardest hour on time.</p>
+          <div class="lock-meta" aria-label="Bedtime lock change">
+            <div class="lock-time">
+              <span class="mono">Now</span>
+              <b class="mono" id="lockCurrent">21:30</b>
+            </div>
+            <svg class="lock-arrow" viewBox="0 0 44 12" aria-hidden="true"><path d="M1 6h40m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+            <div class="lock-time lock-time--new">
+              <span class="mono">New</span>
+              <b class="mono" id="lockTarget">21:15</b>
+            </div>
+            <span class="saved-chip mono" id="lockSaved" hidden>Saved</span>
+          </div>
+          <button class="action-btn" id="moveLockBtn" type="button">
+            <span class="btn-label">Move bedtime lock to 21:15</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+          </button>
+          <div class="action-loading" id="actionLoading" role="status" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Updating Chrome and tray...</span>
+          </div>
+          <div class="action-success" id="actionSuccess" hidden>
+            <span class="success-mark" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path d="m3.5 10.5 4.2 4L16.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+            </span>
+            <div class="success-copy">
+              <b>Bedtime lock is now 21:15</b>
+              <p>Applies tonight. Chrome and the tray will lock together.</p>
+            </div>
+            <button class="undo-btn" id="undoLockBtn" type="button">Undo</button>
+          </div>
+          <p class="sr-only" id="actionStatus" aria-live="polite"></p>
+          <p class="action-foot mono">Synced to 2 devices</p>
+        </aside>
+
+        <article class="passes-panel" id="passes" aria-labelledby="passesTitle">
+          <div class="panel-head">
+            <div>
+              <span class="kicker">06 / Passes</span>
+              <h2 id="passesTitle">5 of 21 used</h2>
+            </div>
+            <span class="mono pass-rule">3 per day · 15 min each</span>
+          </div>
+          <div class="pass-body">
+            <div class="pass-cal-wrap">
+              <div class="pass-cal-head mono" aria-hidden="true"><span></span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span></div>
+              <div class="pass-cal" id="passCalendar" role="img" aria-label="Pass use this week: 5 of 21 slots used"></div>
+              <div class="pass-cal-foot mono">3 slots each day</div>
+            </div>
+            <div class="pass-list-wrap">
+              <ul class="pass-list" id="passList"></ul>
+              <button class="text-btn" id="morePassesBtn" type="button" aria-expanded="false">Show 2 more</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="subject-panel" aria-labelledby="subjectTitle">
+          <div class="panel-head">
+            <div>
+              <span class="kicker">07 / Subjects</span>
+              <h2 id="subjectTitle">By subject, this week</h2>
+            </div>
+            <span class="mono subject-range" id="subjectRange">23 to 29 Dec</span>
+          </div>
+          <div class="subject-table" id="subjectTable"></div>
+          <div class="subject-foot">
+            <span class="mono" id="subjectTotal">9h 20m total</span>
+            <span>Every block is logged on this device.</span>
+          </div>
+        </article>
+      </section>
+
+      <footer class="page-foot">
+        <span>Hall Pass weekly review</span>
+        <span class="mono">LOCAL DATA · TUE 29 DEC · 20:18</span>
+      </footer>
+    </main>
+  </div>
+
+  <nav class="hp-switch" aria-label="Mockup switcher">
+    <a class="hp-switch__index" href="../index.html" title="All eight mockups (Alt+H)">All eight</a>
+    <span class="hp-switch__sep" aria-hidden="true"></span>
+    <a class="hp-switch__arrow" id="hpPrev" href="../04-tray-panel/index.html" aria-label="Previous mockup" title="Previous ([)"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+    <span class="hp-switch__pos"><b id="hpPos">05</b><span>/ 08</span></span>
+    <a class="hp-switch__arrow" id="hpNext" href="../06-gatekeeper-picker/index.html" aria-label="Next mockup" title="Next (])"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

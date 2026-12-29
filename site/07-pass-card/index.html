@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Hall Pass 07: The Pass Card</title>
+  <meta name="description" content="Hall Pass decision ticket direction. A pine and cream paper ticket where Hold is easy, Pass waits, and Undo is real.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="../index.html" aria-label="Hall Pass">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 6v20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/><path d="M9 12h5M9 16h5M9 20h3" stroke="currentColor" stroke-width="1.8"/><circle cx="23.5" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Hall Pass</span>
+      </a>
+      <div class="top-meta">
+        <span class="sync"><i aria-hidden="true"></i>Chrome + tray in sync</span>
+        <span class="top-date">Tue, 29 Dec</span>
+        <span class="top-time" id="nowTime">20:12</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="ledger" aria-label="Today at the pass desk">
+        <div class="ledger-intro">
+          <span class="kicker">Gatekeeper / Pass desk</span>
+          <h1>Your move.</h1>
+          <p>Instagram hit its 30 minute limit at <b id="hitTime">8:12 PM</b>. One pass already went on YouTube after school.</p>
+        </div>
+
+        <dl class="context">
+          <div><dt>Site</dt><dd>Instagram</dd></div>
+          <div><dt>Daily limit</dt><dd>30 min <span>reached</span></dd></div>
+          <div><dt>Reason typed</dt><dd>Class group for the chemistry slides</dd></div>
+        </dl>
+
+        <blockquote class="gate-line">
+          <span class="gate-glyph" aria-hidden="true">B</span>
+          <div>
+            <span class="mono gate-meta">Gatekeeper &middot; Blunt &middot; Strictness 3</span>
+            <p>"Class group. Fine. Fifteen minutes, then the door closes."</p>
+          </div>
+        </blockquote>
+
+        <section class="stubs" aria-labelledby="stubsTitle">
+          <div class="ledger-row-head">
+            <h2 id="stubsTitle">Today's stubs</h2>
+            <span class="mono" id="passesUsedLabel">1 of 3 used</span>
+          </div>
+          <ol class="stub-list">
+            <li class="stub is-used" id="stub1">
+              <span class="stub-no mono">01</span>
+              <div class="stub-body"><b>YouTube</b><span>16:05 &middot; 15 min &middot; organic chemistry recap</span></div>
+              <span class="stub-state mono">used</span>
+            </li>
+            <li class="stub is-waiting" id="stub2">
+              <span class="stub-no mono">02</span>
+              <div class="stub-body"><b>Instagram</b><span>Now &middot; chemistry class group</span></div>
+              <span class="stub-state mono" id="stub2State">waiting</span>
+            </li>
+            <li class="stub is-open" id="stub3">
+              <span class="stub-no mono">03</span>
+              <div class="stub-body"><b>Third pass</b><span>Held in reserve</span></div>
+              <span class="stub-state mono" id="stub3State">open</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="budget" aria-labelledby="budgetTitle">
+          <div class="ledger-row-head">
+            <h2 id="budgetTitle">Pass budget</h2>
+            <span class="mono" id="budgetLabel">15 of 45 min used</span>
+          </div>
+          <div class="budget-track" role="img" aria-label="15 of 45 pass minutes used"><i id="budgetFill"></i><span class="tick t1"></span><span class="tick t2"></span></div>
+          <div class="budget-scale mono" aria-hidden="true"><span>0</span><span>15</span><span>30</span><span>45 min</span></div>
+          <p class="budget-note">Each pass is 10, 15 or 20 minutes. Hold costs nothing.</p>
+        </section>
+      </section>
+
+      <section class="ticket-stage" aria-label="Decision ticket">
+        <div class="ticket-shadow" aria-hidden="true"></div>
+        <article class="ticket" id="ticket">
+          <div class="ticket-edge" aria-hidden="true"><span id="edgeText">HALL PASS &middot; 29.12.26 &middot; 20:12</span></div>
+
+          <div class="ticket-body">
+            <header class="ticket-top">
+              <span class="ticket-brand">Hall Pass</span>
+              <div class="ticket-no"><span class="mono">NO.</span><b id="ticketNo">02</b><span class="mono">/ 03</span></div>
+            </header>
+
+            <div class="ticket-view ticket-main" id="ticketMain">
+              <div class="ticket-head">
+                <span class="t-label mono">Request &middot; Instagram</span>
+                <h2><span id="durationTitle">15 minutes</span><br><em>of Instagram.</em></h2>
+                <p class="ends-line">Ends <b id="endsTime">8:27 PM</b><span class="sep">/</span><span id="endsNote">the tab closes on its own</span></p>
+              </div>
+
+              <div class="duration" role="group" aria-label="Pass length">
+                <span class="mono dur-label">Pick a length</span>
+                <div class="dur-buttons">
+                  <button type="button" class="dur-btn" data-min="10" aria-pressed="false"><b>10</b><span>min</span><small>ends 8:22</small></button>
+                  <button type="button" class="dur-btn is-active" data-min="15" aria-pressed="true"><b>15</b><span>min</span><small>ends 8:27</small></button>
+                  <button type="button" class="dur-btn" data-min="20" aria-pressed="false"><b>20</b><span>min</span><small>ends 8:32</small></button>
+                </div>
+              </div>
+
+              <div class="perf" aria-hidden="true"><i></i><span>the wait starts now</span><i></i></div>
+
+              <div class="decision">
+                <div class="wait-row">
+                  <div class="wait-box">
+                    <svg class="wait-ring" viewBox="0 0 48 48" aria-hidden="true">
+                      <circle class="wr-track" cx="24" cy="24" r="20"></circle>
+                      <circle class="wr-fill" id="waitRing" cx="24" cy="24" r="20"></circle>
+                    </svg>
+                    <div class="wait-copy">
+                      <span class="wait-label" id="waitLabel">Pass opens in</span>
+                      <b class="wait-time mono" id="coolTime">0:08</b>
+                    </div>
+                  </div>
+                  <p class="wait-note" id="waitNote">Hold is the default. The wait gives you time to choose it.</p>
+                </div>
+
+                <button type="button" class="hold-action" id="holdBtn">
+                  <span class="ha-text">Hold. Instagram stays closed.</span>
+                  <span class="ha-side"><i>Default</i><kbd>Enter</kbd></span>
+                </button>
+
+                <button type="button" class="pass-action" id="passBtn" disabled>
+                  <span class="pa-text" id="passBtnText">Pass unlocks in 0:08</span>
+                  <span class="pa-side mono" id="passPrice">15 min</span>
+                </button>
+
+                <p class="decision-fine" id="decisionFine">Hold uses no pass and no budget. You can undo for 4 seconds.</p>
+              </div>
+            </div>
+
+            <div class="ticket-view held-view" id="heldView" hidden>
+              <div class="stamp-row"><span class="stamp" id="heldStamp">Held</span></div>
+              <span class="view-kicker mono">Gatekeeper</span>
+              <h2>Door closed.</h2>
+              <p class="view-copy" id="heldCopy">Instagram is shut. The chemistry slides will still be in the class group when you finish the page.</p>
+              <div class="undo-wrap">
+                <div class="undo-bar" aria-hidden="true"><i id="undoFill"></i></div>
+                <div class="undo-row">
+                  <button type="button" class="undo-btn" id="undoBtn">Undo <span id="undoCount">(4)</span></button>
+                  <span class="mono undo-meta" id="heldMeta">Held at 20:12 &middot; no pass used</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ticket-view closed-view" id="closedView" hidden>
+              <div class="stamp-row"><span class="stamp is-static">Held</span></div>
+              <span class="view-kicker mono">Closed for now</span>
+              <h2>Held.</h2>
+              <p class="view-copy" id="closedCopy">Instagram stays closed. You still have 2 passes for today.</p>
+              <p class="mono view-meta">No pass used &middot; no budget spent &middot; opens again at 7:00 tomorrow</p>
+              <button type="button" class="ink-btn" id="reopenBtn">Open the ticket again</button>
+            </div>
+
+            <div class="ticket-view active-view" id="activeView" hidden>
+              <div class="active-top">
+                <span class="stamp is-static is-active">Pass active</span>
+                <span class="mono active-ends">Ends <b id="activeEnds">8:27 PM</b></span>
+              </div>
+              <span class="view-kicker mono">Instagram &middot; pass <span id="activePassNo">2</span> of 3</span>
+              <div class="active-clock" id="activeClock" aria-live="polite">15:00</div>
+              <div class="active-progress" aria-hidden="true"><i id="activeProgress"></i></div>
+              <p class="view-copy active-copy">The tab closes on its own. You can end it early.</p>
+              <button type="button" class="ink-btn" id="endEarlyBtn">End pass early</button>
+            </div>
+
+            <div class="ticket-view ended-view" id="endedView" hidden>
+              <div class="stamp-row"><span class="stamp is-static">Ended</span></div>
+              <span class="view-kicker mono" id="endedKicker">Pass ended</span>
+              <h2>Closed.</h2>
+              <p class="view-copy" id="endedCopy">You ended the pass early. Instagram is closed again.</p>
+              <p class="mono view-meta" id="endedMeta">30 of 45 min used &middot; 1 pass left today</p>
+              <button type="button" class="ink-btn" id="endedReopenBtn">Ask again</button>
+            </div>
+
+            <footer class="ticket-foot" id="ticketFoot">
+              <span class="barcode" aria-hidden="true"></span>
+              <span class="mono stub-copy">Stub &middot; <span id="stubCopy">15 min &middot; ends 8:27 PM &middot; pass 2 of 3</span></span>
+            </footer>
+          </div>
+          <span class="ticket-punch p-top" aria-hidden="true"></span>
+          <span class="ticket-punch p-bottom" aria-hidden="true"></span>
+        </article>
+
+        <p class="stage-note"><span class="mono">Tip</span> Press Enter for Hold. Every choice has a way back.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="sr-only" id="liveStatus" aria-live="polite"></div>
+
+  <nav class="hp-switch" aria-label="Mockup switcher">
+    <a class="hp-switch__index" href="../index.html" title="All eight mockups (Alt+H)">All eight</a>
+    <span class="hp-switch__sep" aria-hidden="true"></span>
+    <a class="hp-switch__arrow" id="hpPrev" href="../06-gatekeeper-picker/index.html" aria-label="Previous mockup: Pick Your Gatekeeper" title="Previous ([)"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+    <span class="hp-switch__pos"><b id="hpPos">07</b><span>/ 08</span></span>
+    <a class="hp-switch__arrow" id="hpNext" href="../08-emergency-pass/index.html" aria-label="Next mockup: Shut" title="Next (])"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

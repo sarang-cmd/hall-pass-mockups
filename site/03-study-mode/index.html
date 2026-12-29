@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Quiet Tube · Hall Pass mockup 03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="desk" aria-hidden="true"></div>
+
+  <div class="browser" id="browser">
+    <div class="chrome" aria-hidden="true">
+      <div class="chrome-tabs">
+        <span class="win-dots"><i></i><i></i><i></i></span>
+        <div class="tab">
+          <span class="tab-fav"><svg viewBox="0 0 12 12"><path d="M2.5 2.5h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="m5 4.3 3 1.7-3 1.7z" fill="currentColor"/></svg></span>
+          <span class="tab-title">SN1 vs SN2: What Actually Decides the Mechanism</span>
+          <span class="tab-close"><svg width="9" height="9" viewBox="0 0 9 9"><path d="m1.5 1.5 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+        </div>
+        <span class="tab-plus">+</span>
+        <span class="win-controls"><i></i><i></i><i></i></span>
+      </div>
+      <div class="chrome-bar">
+        <span class="chrome-nav">
+          <svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          <svg viewBox="0 0 16 16" class="is-muted"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          <svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.6M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="omnibox">
+          <svg class="lock-ico" viewBox="0 0 14 14"><rect x="2.5" y="6" width="9" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          <span class="url">youtube.com/watch?v=sn1-sn2-mechanism</span>
+          <span class="ext-chip"><svg width="11" height="11" viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.5 11.5V6.2a2.5 2.5 0 0 1 5 0v5.3M7 3.7v7.8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> Hall Pass</span>
+        </div>
+        <span class="chrome-tools">
+          <svg viewBox="0 0 16 16"><path d="M8 2.5v11M3.2 6.2 8 2.5l4.8 3.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 2v1.6M8 12.4V14M2 8h1.6M12.4 8H14M3.8 3.8l1.1 1.1M11.1 11.1l1.1 1.1M12.2 3.8l-1.1 1.1M4.9 11.1l-1.1 1.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <header class="tube-head">
+      <div class="tube-brand" aria-label="Tube Study">
+        <svg class="tube-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <rect x="1.5" y="4" width="27" height="22" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <path d="m12 10 7 5-7 5z" fill="currentColor"/>
+          <path d="M6 26.5h18" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
+        <span class="tube-word">Tube</span>
+        <span class="tube-badge">study</span>
+      </div>
+
+      <form class="search" id="searchForm" role="search" novalidate>
+        <label class="sr-only" for="searchInput">Search while Study mode is on</label>
+        <input id="searchInput" name="q" type="search" autocomplete="off" value="sn2 vs sn1 mechanism" placeholder="Search your topic">
+        <button type="submit" class="search-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.7" cy="7.7" r="4.9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11.5 11.5 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+
+      <div class="head-right">
+        <button type="button" class="study-pill is-on" id="studyToggle" aria-pressed="true">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span id="studyPillText">Study mode</span>
+        </button>
+        <span class="avatar" title="Sarang" aria-label="Sarang">S</span>
+      </div>
+    </header>
+
+    <div class="tube-body" id="top">
+      <main class="watch-col">
+        <section class="player" id="player" aria-label="Video player">
+          <div class="stage">
+            <svg class="scene-svg" viewBox="0 0 960 540" role="img" aria-label="Animated chemistry board comparing SN2 and SN1 mechanisms">
+              <defs>
+                <marker id="arrowOx" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8B231D"/></marker>
+                <marker id="arrowInk" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1D1D1B"/></marker>
+              </defs>
+
+              <!-- Scene A: SN2 -->
+              <g class="scene scene-a">
+                <rect width="960" height="540" fill="#F2E8D5"/>
+                <g class="paper-lines" stroke="#D8CCB8" stroke-width="1">
+                  <line x1="0" y1="96" x2="960" y2="96"/><line x1="0" y1="136" x2="960" y2="136"/><line x1="0" y1="176" x2="960" y2="176"/><line x1="0" y1="216" x2="960" y2="216"/><line x1="0" y1="256" x2="960" y2="256"/><line x1="0" y1="296" x2="960" y2="296"/><line x1="0" y1="336" x2="960" y2="336"/><line x1="0" y1="376" x2="960" y2="376"/><line x1="0" y1="416" x2="960" y2="416"/><line x1="0" y1="456" x2="960" y2="456"/><line x1="0" y1="496" x2="960" y2="496"/>
+                </g>
+                <g stroke="#1D1D1B" stroke-width="1.3" opacity=".42">
+                  <path d="M26 36h14M33 29v14M920 490h14M927 483v14"/>
+                </g>
+                <text x="58" y="46" class="svg-kicker">CHEM NOTEBOOK / 03</text>
+                <text x="902" y="46" text-anchor="end" class="svg-kicker">SN2 / ONE STEP</text>
+                <line x1="58" y1="62" x2="902" y2="62" class="svg-rule"/>
+                <text x="48" y="204" class="svg-big">SN2</text>
+                <text x="58" y="248" class="svg-sub">one step. backside attack.</text>
+                <line x1="58" y1="272" x2="332" y2="272" class="svg-rule"/>
+                <text x="58" y="310" class="svg-label svg-ox">RATE = k[CH3Br][OH]</text>
+                <text x="58" y="344" class="svg-mono">One transition state.</text>
+                <text x="58" y="366" class="svg-mono">No carbocation in sight.</text>
+                <text x="58" y="486" class="svg-kicker">SCENE 01 / PRIMARY</text>
+                <text x="902" y="486" text-anchor="end" class="svg-kicker">1 OF 2</text>
+
+                <g class="diagram">
+                  <circle cx="694" cy="270" r="104" fill="none" stroke="#1D1D1B" stroke-width="1.2" stroke-dasharray="3 8" opacity=".28"/>
+                  <text x="516" y="204" text-anchor="middle" class="svg-mono svg-ox">Nu</text>
+                  <text x="516" y="276" text-anchor="middle" class="svg-formula svg-ox">OH</text>
+                  <text x="564" y="258" class="svg-charge svg-ox">-</text>
+
+                  <line x1="640" y1="226" x2="664" y2="198" class="svg-bond"/>
+                  <line x1="632" y1="300" x2="658" y2="328" class="svg-bond"/>
+                  <line x1="690" y1="318" x2="690" y2="356" class="svg-bond"/>
+                  <text x="628" y="194" text-anchor="middle" class="svg-atom">H</text>
+                  <text x="644" y="348" text-anchor="middle" class="svg-atom">H</text>
+                  <text x="690" y="382" text-anchor="middle" class="svg-atom">H</text>
+                  <text x="696" y="288" text-anchor="middle" class="svg-atom-big">C</text>
+
+                  <line x1="752" y1="262" x2="812" y2="262" class="svg-bond svg-bond--break"/>
+                  <path d="M736 306q32 30 76 10" fill="none" stroke="#1D1D1B" stroke-width="2.2" marker-end="url(#arrowInk)" opacity=".75"/>
+
+                  <line x1="572" y1="272" x2="624" y2="272" class="svg-bond svg-bond--make"/>
+                  <text x="852" y="204" text-anchor="middle" class="svg-mono svg-ox">LG</text>
+                  <text x="852" y="280" text-anchor="middle" class="svg-formula svg-ox">Br</text>
+                  <text x="696" y="462" text-anchor="middle" class="svg-note">Nu attacks as LG leaves.</text>
+                </g>
+              </g>
+
+              <!-- Scene B: SN1 -->
+              <g class="scene scene-b">
+                <rect width="960" height="540" fill="#F2E8D5"/>
+                <g class="paper-lines" stroke="#D8CCB8" stroke-width="1">
+                  <line x1="0" y1="96" x2="960" y2="96"/><line x1="0" y1="136" x2="960" y2="136"/><line x1="0" y1="176" x2="960" y2="176"/><line x1="0" y1="216" x2="960" y2="216"/><line x1="0" y1="256" x2="960" y2="256"/><line x1="0" y1="296" x2="960" y2="296"/><line x1="0" y1="336" x2="960" y2="336"/><line x1="0" y1="376" x2="960" y2="376"/><line x1="0" y1="416" x2="960" y2="416"/><line x1="0" y1="456" x2="960" y2="456"/><line x1="0" y1="496" x2="960" y2="496"/>
+                </g>
+                <g stroke="#1D1D1B" stroke-width="1.3" opacity=".42">
+                  <path d="M26 36h14M33 29v14M920 490h14M927 483v14"/>
+                </g>
+                <text x="58" y="46" class="svg-kicker">CHEM NOTEBOOK / 03</text>
+                <text x="902" y="46" text-anchor="end" class="svg-kicker">SN1 / TWO STEPS</text>
+                <line x1="58" y1="62" x2="902" y2="62" class="svg-rule"/>
+                <text x="48" y="204" class="svg-big">SN1</text>
+                <text x="58" y="248" class="svg-sub">two steps. carbocation first.</text>
+                <line x1="58" y1="272" x2="332" y2="272" class="svg-rule"/>
+                <text x="58" y="310" class="svg-label svg-ox">RATE = k[RX]</text>
+                <text x="58" y="344" class="svg-mono">Tertiary halides.</text>
+                <text x="58" y="366" class="svg-mono">Protic solvent. Racemic product.</text>
+                <text x="58" y="486" class="svg-kicker">SCENE 02 / SECONDARY</text>
+                <text x="902" y="486" text-anchor="end" class="svg-kicker">2 OF 2</text>
+
+                <g class="diagram">
+                  <circle cx="700" cy="278" r="86" fill="none" stroke="#1D1D1B" stroke-width="1.3" stroke-dasharray="3 7" opacity=".36"/>
+                  <line x1="654" y1="222" x2="634" y2="190" class="svg-bond"/>
+                  <line x1="640" y1="302" x2="614" y2="328" class="svg-bond"/>
+                  <line x1="700" y1="314" x2="700" y2="352" class="svg-bond"/>
+                  <text x="624" y="184" text-anchor="middle" class="svg-atom">H</text>
+                  <text x="600" y="348" text-anchor="middle" class="svg-atom">H</text>
+                  <text x="700" y="378" text-anchor="middle" class="svg-atom">H</text>
+                  <text x="696" y="296" text-anchor="middle" class="svg-atom-big">C</text>
+                  <text x="752" y="266" class="svg-plus">+</text>
+
+                  <line x1="744" y1="238" x2="800" y2="192" class="svg-bond svg-bond--break"/>
+                  <text x="846" y="174" text-anchor="middle" class="svg-mono svg-ox">LG leaves first</text>
+                  <text x="842" y="208" text-anchor="middle" class="svg-formula svg-ox">Br</text>
+                  <text x="772" y="204" text-anchor="middle" class="svg-charge svg-ox">-</text>
+
+                  <text x="500" y="352" text-anchor="middle" class="svg-mono svg-ox">Nu attacks either face</text>
+                  <text x="510" y="402" text-anchor="middle" class="svg-formula svg-ox">OH</text>
+                  <text x="562" y="386" class="svg-charge svg-ox">-</text>
+                  <line x1="574" y1="384" x2="638" y2="322" class="svg-bond svg-bond--make"/>
+                  <text x="696" y="462" text-anchor="middle" class="svg-note">Planar carbon. Two ways in.</text>
+                </g>
+              </g>
+            </svg>
+
+            <button type="button" class="big-play" id="bigPlay" aria-label="Play video">
+              <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M8 4.5 21 13 8 21.5z" fill="currentColor"/></svg>
+            </button>
+            <div class="scene-stamp" aria-hidden="true"><span class="mono">Study copy</span><span class="mono">No ads</span></div>
+          </div>
+
+          <div class="controls">
+            <button type="button" class="ctl-btn" id="playBtn" aria-label="Play video">
+              <svg class="ico-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.2 13.5 8l-10 5.8z" fill="currentColor"/></svg>
+              <svg class="ico-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z" fill="currentColor"/></svg>
+            </button>
+            <span class="time" id="timeDisplay">1:42 / 9:18</span>
+            <input class="seek" id="seek" type="range" min="0" max="558" step="1" value="102" aria-label="Video progress">
+            <span class="chapter-tag" id="chapterTag">SN2</span>
+            <button type="button" class="speed-btn" id="speedBtn" aria-label="Playback speed, 1x">1x</button>
+          </div>
+        </section>
+
+        <h1 class="video-title" id="videoTitle">SN1 vs SN2: What Actually Decides the Mechanism</h1>
+
+        <div class="meta-row">
+          <div class="channel">
+            <span class="channel-avatar" aria-hidden="true">CN</span>
+            <div class="channel-copy">
+              <strong>Chem Notebook</strong>
+              <span>142K subscribers</span>
+            </div>
+          </div>
+          <div class="meta-right">
+            <span>48K views</span><span aria-hidden="true">·</span><span>2 days ago</span>
+            <span class="meta-chip">CC</span>
+            <span class="meta-chip">Chemistry</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <div class="actions">
+            <button type="button" class="action-btn" id="likeBtn" aria-pressed="false">
+              <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="M5.5 8v7.5H3V8zM5.5 8l3.2-5.2c.8-1.2 2.6-.5 2.5.9L10.8 7h3.4c1.2 0 2 1 1.8 2.1l-1 5.1c-.2.8-.8 1.3-1.6 1.3H5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span>Like</span><b id="likeCount">1.2K</b>
+            </button>
+            <button type="button" class="action-btn" id="saveBtn" aria-pressed="false">
+              <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5h10v13L9 12.2 4 15.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span id="saveLabel">Save</span>
+            </button>
+            <button type="button" class="action-btn" id="shareBtn">
+              <svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="M10.5 3.5 15.5 8l-5 4.5V10C7 10 4.8 11.2 3 14c.4-4.2 2.8-7 7.5-7.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span>Share</span>
+            </button>
+          </div>
+          <span class="action-note" id="actionNote" role="status" aria-live="polite"></span>
+        </div>
+
+        <section class="desc" aria-label="Video description">
+          <p class="desc-main">SN1 and SN2 look like two names for the same exam question. The difference is where the reaction starts: the bond or the carbon. Three examples from the IB organic chemistry unit, with the sterics and solvent clues you need.</p>
+          <div class="desc-more" id="descMore">
+            <div class="desc-more-inner">
+              <p>We draw the backside attack in full, then split the same tertiary halide into a carbocation so you can see why the solvent decides the rest. The last three minutes are exam wording: how to justify the mechanism in one sentence without losing the mark for the curly arrow.</p>
+              <p class="desc-tags">Organic chemistry <span aria-hidden="true">·</span> Nucleophilic substitution <span aria-hidden="true">·</span> IB Chemistry Unit 7</p>
+            </div>
+          </div>
+          <div class="desc-foot">
+            <button type="button" class="desc-toggle" id="descToggle" aria-expanded="false">Show more</button>
+            <span class="mono">Chapter 03 <span aria-hidden="true">·</span> 9 min 18 s</span>
+          </div>
+        </section>
+
+        <section class="shorts-slot" aria-label="Shorts">
+          <div class="shorts-hidden" id="shortsHidden">
+            <span class="sh-g" aria-hidden="true">
+              <svg viewBox="0 0 26 26"><rect x="4" y="3" width="18" height="20" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 9 6 4-6 4z" fill="currentColor"/><path d="M4.5 21.5 21.5 4.5" stroke="currentColor" stroke-width="2.2"/></svg>
+            </span>
+            <p><strong>Shorts shelf hidden.</strong> <span>6 Shorts, 1 shelf.</span></p>
+            <span class="mono sh-rule">Rule 02</span>
+          </div>
+
+          <div class="shorts-shelf" id="shortsShelf" aria-hidden="true">
+            <div class="shelf-head">
+              <span class="shelf-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="3" y="2.5" width="14" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m8.2 7.2 4.6 2.8-4.6 2.8z" fill="currentColor"/></svg></span>
+              <h2>Shorts</h2>
+              <span class="mono">Showing while Rule 02 is off</span>
+            </div>
+            <div class="shorts-row">
+              <article class="short-card">
+                <div class="short-art short-art--1">
+                  <span class="mono short-no">01 / 06</span>
+                  <strong>SN2</strong>
+                  <em>in 30 seconds</em>
+                  <span class="short-time">0:28</span>
+                </div>
+                <h3>5 SN2 tricks in 30 seconds</h3>
+                <p>Chem Notebook <span aria-hidden="true">·</span> 18K views</p>
+              </article>
+              <article class="short-card">
+                <div class="short-art short-art--2">
+                  <span class="mono short-no">02 / 06</span>
+                  <strong>5am</strong>
+                  <em>study routine</em>
+                  <span class="short-time">0:41</span>
+                </div>
+                <h3>My 5am study routine</h3>
+                <p>mira.studies <span aria-hidden="true">·</span> 92K views</p>
+              </article>
+              <article class="short-card">
+                <div class="short-art short-art--3">
+                  <span class="mono short-no">03 / 06</span>
+                  <strong>POV</strong>
+                  <em>orgo lab, 8am</em>
+                  <span class="short-time">0:19</span>
+                </div>
+                <h3>POV: you forgot the leaving group</h3>
+                <p>labcoat.luca <span aria-hidden="true">·</span> 54K views</p>
+              </article>
+              <article class="short-card">
+                <div class="short-art short-art--4">
+                  <span class="mono short-no">04 / 06</span>
+                  <strong>TRICK</strong>
+                  <em>teachers hate?</em>
+                  <span class="short-time">0:33</span>
+                </div>
+                <h3>This one trick saved my exam</h3>
+                <p>studywith.noah <span aria-hidden="true">·</span> 31K views</p>
+              </article>
+              <article class="short-card">
+                <div class="short-art short-art--5">
+                  <span class="mono short-no">05 / 06</span>
+                  <strong>RANKED</strong>
+                  <em>every teacher</em>
+                  <span class="short-time">0:47</span>
+                </div>
+                <h3>Ranking every chemistry teacher</h3>
+                <p>periodic.pia <span aria-hidden="true">·</span> 77K views</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="side-col" aria-label="Study tools">
+        <section class="study-panel" id="studyPanel" aria-labelledby="panelTitle">
+          <header class="panel-head">
+            <div>
+              <p class="eyebrow">This tab</p>
+              <h2 id="panelTitle">Study mode</h2>
+            </div>
+            <div class="panel-status">
+              <span id="ruleCount">3 rules on</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span id="hiddenCount">32 items hidden</span>
+            </div>
+          </header>
+          <p class="off-note" id="offNote" hidden>Off for this tab. Hall Pass is still on.</p>
+
+          <div class="rules" role="group" aria-label="Study mode rules">
+            <div class="rule-row">
+              <div class="rule-copy"><strong>Home feed</strong><span>Opens straight to search, no grid</span></div>
+              <button type="button" class="switch is-on" role="switch" aria-checked="true" data-rule="home" aria-label="Hide home feed"><span></span></button>
+            </div>
+            <div class="rule-row">
+              <div class="rule-copy"><strong>Shorts shelf</strong><span>Hides vertical clips under the video</span></div>
+              <button type="button" class="switch is-on" role="switch" aria-checked="true" data-rule="shorts" aria-label="Hide Shorts shelf"><span></span></button>
+            </div>
+            <div class="rule-row">
+              <div class="rule-copy"><strong>Recommendations</strong><span>No sidebar picks, no next-video pull</span></div>
+              <button type="button" class="switch is-on" role="switch" aria-checked="true" data-rule="recs" aria-label="Hide recommendations"><span></span></button>
+            </div>
+          </div>
+          <p class="rules-note" id="rulesNote">32 items hidden on this page. Nothing leaves your browser.</p>
+
+          <div class="panel-section topic" id="topicSection">
+            <div class="sub-head">
+              <h3>Local topic filter</h3>
+              <span class="mono" id="topicCount">3 pass</span>
+            </div>
+            <p class="query-echo">Query <span id="queryEcho">sn2 vs sn1 mechanism</span> <span class="mono" id="searchStatus" role="status" aria-live="polite"></span></p>
+            <div class="topic-chips" role="group" aria-label="Topic filter">
+              <button type="button" class="chip is-active" data-topic="organic" aria-pressed="true">Organic chemistry</button>
+              <button type="button" class="chip" data-topic="kinetics" aria-pressed="false">Kinetics</button>
+              <button type="button" class="chip" data-topic="thermo" aria-pressed="false">Thermodynamics</button>
+            </div>
+
+            <ol class="allowed-list" id="allowedList"></ol>
+
+            <div class="empty-filter" id="emptyFilter" hidden>
+              <span class="empty-mark" aria-hidden="true">0</span>
+              <p><strong>Nothing passes this filter.</strong><br>Clear a rule to see results.</p>
+              <button type="button" class="clear-filter" id="clearFilter">Clear filter</button>
+            </div>
+
+            <button type="button" class="hidden-toggle" id="hiddenToggle" aria-expanded="false" aria-controls="hiddenWrap">
+              <span id="hiddenToggleLabel">Show 5 hidden results</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+            </button>
+            <div class="hidden-wrap" id="hiddenWrap">
+              <ul class="hidden-list" id="hiddenList"></ul>
+            </div>
+          </div>
+
+          <div class="panel-section notes">
+            <div class="sub-head">
+              <h3>Notes</h3>
+              <span class="mono" id="noteCount">2 notes</span>
+            </div>
+            <div class="note-add">
+              <label class="sr-only" for="noteInput">Note at current time</label>
+              <input id="noteInput" type="text" maxlength="80" value="Sterics beat the reagent list." autocomplete="off" placeholder="What should future you remember?">
+              <button type="button" class="note-add-btn" id="addNote">Add note at 01:42</button>
+            </div>
+            <ol class="notes-list" id="notesList"></ol>
+            <p class="notes-hint">Click a timestamp to jump the video there.</p>
+          </div>
+        </section>
+
+        <section class="recs-stack" id="recsStack" aria-label="Recommendations showing">
+          <div class="recs-head">
+            <span class="mono">Recommendations</span>
+            <span class="mono">Rule 03 is off</span>
+          </div>
+          <article class="rec-card">
+            <div class="rec-thumb rec-thumb--a"><span class="mono">STUDY TOK</span><b>7</b><em>days</em></div>
+            <div class="rec-copy"><h3>I Tried StudyTok for a Week</h3><p>mira.studies <span aria-hidden="true">·</span> 12K views</p></div>
+          </article>
+          <article class="rec-card">
+            <div class="rec-thumb rec-thumb--b"><span class="mono">5AM CLUB</span><b>05:00</b><em>routine</em></div>
+            <div class="rec-copy"><h3>My 5am Study Routine, Honestly</h3><p>studywith.noah <span aria-hidden="true">·</span> 31K views</p></div>
+          </article>
+          <article class="rec-card">
+            <div class="rec-thumb rec-thumb--c"><span class="mono">EXAM HACK</span><b>1</b><em>trick</em></div>
+            <div class="rec-copy"><h3>This One Trick Saved My Exam</h3><p>periodic.pia <span aria-hidden="true">·</span> 77K views</p></div>
+          </article>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="tube-foot">
+      <span>Local filter runs on this device. 16 rules checked, 3 sources allowed.</span>
+      <span class="mono">Quiet Tube 0.4 <span aria-hidden="true">·</span> 29 Dec 2026</span>
+    </footer>
+  </div>
+
+  <nav class="hp-switch" aria-label="Mockup switcher">
+    <a class="hp-switch__index" href="../index.html" title="All eight mockups (Alt+H)">All eight</a>
+    <span class="hp-switch__sep" aria-hidden="true"></span>
+    <a class="hp-switch__arrow" id="hpPrev" href="../02-first-light/index.html" aria-label="Previous mockup" title="Previous ([)"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+    <span class="hp-switch__pos"><b id="hpPos">03</b><span>/ 08</span></span>
+    <a class="hp-switch__arrow" id="hpNext" href="../04-tray-panel/index.html" aria-label="Next mockup" title="Next (])"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
