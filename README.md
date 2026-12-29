@@ -2,6 +2,8 @@
 
 Eight design directions for Hall Pass, the Chrome extension and Windows 11 tray app that puts a Gatekeeper between you and the scroll. Each folder is one hand-coded mockup with its own type, color, layout, motion, and copy.
 
+Live: [hall-pass-mockups.vercel.app](https://hall-pass-mockups.vercel.app)
+
 ## Open it
 
 Open `site/index.html` in a browser. No build step is needed. All links are relative, so the folder works on any static host.
