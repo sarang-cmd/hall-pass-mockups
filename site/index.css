@@ -92,6 +92,8 @@ svg { display: block; }
   transform-origin: 50% 100%;
   transition: transform 420ms var(--ease-out), box-shadow 420ms var(--ease-out);
 }
+.plate-thumb { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform 700ms var(--ease-out); }
+.plate:hover .plate-thumb { transform: scale(1.02); }
 .plate:hover .plate-preview { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(21, 22, 19, 0.16); }
 .plate:active .plate-preview { transform: translateY(-1px) scale(0.994); transition-duration: 110ms; box-shadow: 0 6px 16px rgba(21, 22, 19, 0.12); }
 .plate:focus-visible .plate-preview { outline: 2px solid var(--ink); outline-offset: 4px; }
@@ -276,6 +278,9 @@ svg { display: block; }
 .colophon-meta { display: flex; flex-wrap: wrap; gap: 5px 18px; justify-content: flex-end; }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1400px) {
+  .plate-preview { height: auto; aspect-ratio: 3 / 2; }
+}
 @media (max-width: 1180px) {
   .masthead-grid { grid-template-columns: minmax(0, 1fr) 300px; }
   .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
@@ -322,8 +327,8 @@ svg { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
   .plate { animation: none; }
-  .plate-preview, .open-arrow, .plate h2::after, .a1-hold, .a1-ring, .a2-sun, .a2-pill, .a3-prog::after, .a4-flyout, .a5-chart i, .a6-title, .a6-stamp, .a7-ticket, .a7-stamp, .a8-hold, .a8-title { transition-duration: 100ms !important; }
-  .plate:hover .plate-preview, .plate-01:hover .a1-hold, .plate-01:hover .a1-ring, .plate-02:hover .a2-sun, .plate-02:hover .a2-pill, .plate-04:hover .a4-flyout, .plate-05:hover .a5-chart i, .plate-05:hover .a5-chart i.is-today, .plate-06:hover .a6-stamp, .plate-07:hover .a7-ticket, .plate-07:hover .a7-stamp, .plate-08:hover .a8-hold, .plate-03:hover .a3-prog::after { transform: none; }
+  .plate-preview, .plate-thumb, .open-arrow, .plate h2::after, .a1-hold, .a1-ring, .a2-sun, .a2-pill, .a3-prog::after, .a4-flyout, .a5-chart i, .a6-title, .a6-stamp, .a7-ticket, .a7-stamp, .a8-hold, .a8-title { transition-duration: 100ms !important; }
+  .plate:hover .plate-preview, .plate:hover .plate-thumb, .plate-01:hover .a1-hold, .plate-01:hover .a1-ring, .plate-02:hover .a2-sun, .plate-02:hover .a2-pill, .plate-04:hover .a4-flyout, .plate-05:hover .a5-chart i, .plate-05:hover .a5-chart i.is-today, .plate-06:hover .a6-stamp, .plate-07:hover .a7-ticket, .plate-07:hover .a7-stamp, .plate-08:hover .a8-hold, .plate-03:hover .a3-prog::after { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   body { background-image: none; background: var(--paper); }

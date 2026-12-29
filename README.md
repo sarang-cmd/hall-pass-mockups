@@ -35,6 +35,20 @@ Open `site/index.html` in a browser. No build step is needed. All links are rela
 - Motion with its own curve per move, faster exits than entrances, staggered layers, and fallbacks for reduced motion, reduced transparency, and higher contrast.
 - Fonts from Google Fonts. No frameworks and no remote images.
 
+## Thumbnails
+
+Each direction has a 1200 x 800 PNG thumbnail in `site/thumbs`, and `index.png` is the cover for this page. The index uses the eight direction thumbnails as plate previews.
+
+- [01 Not Yet](site/thumbs/01.png)
+- [02 First Light](site/thumbs/02.png)
+- [03 Quiet Tube](site/thumbs/03.png)
+- [04 Tray](site/thumbs/04.png)
+- [05 Week in Review](site/thumbs/05.png)
+- [06 Pick Your Gatekeeper](site/thumbs/06.png)
+- [07 The Pass Card](site/thumbs/07.png)
+- [08 Shut](site/thumbs/08.png)
+- [Index cover](site/thumbs/index.png)
+
 ## Data note
 
 05 Week in Review totals 9h 20m. The daily bars are Wed 55, Thu 125, Fri 80, Sat 35, Sun 30, Mon 130, and Tue 105 minutes. Sunday is the quietest day at 30 minutes. 04 Tray and 08 Shut share the 20:18 focus block: Math HL, Paper 2, 42:18 left, 48 of 90 minutes done.
